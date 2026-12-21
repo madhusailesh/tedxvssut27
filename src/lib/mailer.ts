@@ -144,7 +144,8 @@ function emailLayout(content: string): string {
                       color: #888888;
                       text-transform: uppercase;
                     ">
-                      Ideas Worth Spreading
+                      Dialects
+of Discovery
                     </div>
 
                   </td>
