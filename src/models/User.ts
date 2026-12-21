@@ -10,6 +10,8 @@ export interface IUser extends Document {
   role: "attendee" | "admin";
   createdAt: Date;
   updatedAt: Date;
+  resetOtpHash: { type: String, default: null },
+  resetOtpExpiry: { type: Date, default: null }, 
 }
 
 const UserSchema = new Schema<IUser>(

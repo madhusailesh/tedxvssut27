@@ -53,3 +53,26 @@ export async function sendTicketConfirmationEmail({
     ],
   });
 }
+export async function sendPasswordResetOtpEmail(to: string, name: string, otp: string) {
+  if (!process.env.RESEND_API_KEY) {
+    console.warn(`[DEV] Password Reset OTP for ${to}: ${otp}`);
+    return;
+  }
+
+  await resend.emails.send({
+    from: "TEDxVSSUT <tickets@yourdomain.com>", // Dev mein onboarding@resend.dev use karein
+    to,
+    subject: "Password Reset OTP — TEDxVSSUT",
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #111; color: #fff; padding: 28px; border-radius: 12px;">
+        <h2 style="color: #e62b1e; margin-top: 0;">TEDxVSSUT</h2>
+        <p>Hi <strong>${name}</strong>,</p>
+        <p>Aapke password reset ke liye OTP neeche diya gaya hai:</p>
+        <div style="background: #1c1c1c; padding: 18px; border-radius: 8px; text-align: center; margin: 20px 0;">
+          <span style="font-size: 32px; font-weight: bold; letter-spacing: 8px; color: #e62b1e;">${otp}</span>
+        </div>
+        <p style="font-size: 13px; color: #bbb;">Yeh OTP <strong>10 minutes</strong> ke liye valid hai. Agar aapne request nahi ki, toh is email ko ignore karein.</p>
+      </div>
+    `,
+  });
+}
