@@ -6,12 +6,6 @@ import { useRouter } from "next/navigation";
 import DigitalPass from "@/components/attendee/DigitalPass";
 import { TicketTierKey } from "@/lib/constants";
 
-interface UserData {
-  name: string;
-  email: string;
-  role: string;
-}
-
 interface TicketData {
   ticketId: string;
   tier: TicketTierKey;
@@ -31,32 +25,25 @@ interface TicketData {
 
 export default function AttendeeDashboardPage() {
   const router = useRouter();
-  const [user, setUser] = useState<UserData | null>(null);
   const [ticket, setTicket] = useState<TicketData | null>(null);
   const [latestStatus, setLatestStatus] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     Promise.all([
-  fetch("/api/auth/me", { cache: "no-store" }).then((r) => r.json()),
-  fetch("/api/tickets/my-ticket", { cache: "no-store" }).then((r) => r.json()),
-])
+      fetch("/api/auth/me", { cache: "no-store" }).then((r) => r.json()),
+      fetch("/api/tickets/my-ticket", { cache: "no-store" }).then((r) => r.json()),
+    ])
       .then(([meData, ticketData]) => {
         if (!meData.authenticated) {
           router.push("/login");
           return;
         }
-        setUser(meData.user);
         setTicket(ticketData.ticket || null);
         setLatestStatus(ticketData.latestAttemptStatus || null);
       })
       .finally(() => setLoading(false));
   }, [router]);
-
-  const handleLogout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/login");
-  };
 
   if (loading) {
     return (
@@ -68,21 +55,7 @@ export default function AttendeeDashboardPage() {
 
   return (
     <div className="min-h-screen bg-black text-white py-10 px-4">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <div className="flex flex-wrap justify-between items-center gap-4 border-b border-zinc-800 pb-4">
-          <div>
-            <p className="text-xs text-zinc-400">My Profile</p>
-            <h1 className="text-2xl font-bold">{user?.name}</h1>
-            <p className="text-sm text-zinc-500">{user?.email}</p>
-          </div>
-          <button
-            onClick={handleLogout}
-            className="px-4 py-2 text-sm bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-lg"
-          >
-            Logout
-          </button>
-        </div>
-
+      <div className="max-w-4xl mx-auto">
         {ticket ? (
           <DigitalPass ticket={ticket} />
         ) : (
@@ -90,7 +63,8 @@ export default function AttendeeDashboardPage() {
             <h2 className="text-xl font-bold">No Paid Ticket Found</h2>
             {latestStatus && (
               <p className="text-sm text-amber-400">
-                Last booking attempt status: <span className="uppercase">{latestStatus}</span>
+                Last booking attempt status:{" "}
+                <span className="uppercase">{latestStatus}</span>
               </p>
             )}
             <p className="text-sm text-zinc-400">
