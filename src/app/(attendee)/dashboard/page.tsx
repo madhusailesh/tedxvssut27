@@ -38,9 +38,9 @@ export default function AttendeeDashboardPage() {
 
   useEffect(() => {
     Promise.all([
-      fetch("/api/auth/me").then((r) => r.json()),
-      fetch("/api/tickets/my-ticket").then((r) => r.json()),
-    ])
+  fetch("/api/auth/me", { cache: "no-store" }).then((r) => r.json()),
+  fetch("/api/tickets/my-ticket", { cache: "no-store" }).then((r) => r.json()),
+])
       .then(([meData, ticketData]) => {
         if (!meData.authenticated) {
           router.push("/login");

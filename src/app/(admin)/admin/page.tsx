@@ -53,12 +53,24 @@ export default function AdminDashboardPage() {
 
     try {
       const [sRes, aRes] = await Promise.all([
-        fetch("/api/admin/stats"),
-        fetch(`/api/admin/attendees?search=${encodeURIComponent(q)}`),
+        fetch("/api/admin/stats", { cache: "no-store" }),
+        fetch(`/api/admin/attendees?search=${encodeURIComponent(q)}`, {
+          cache: "no-store",
+        }),
       ]);
 
       if (!sRes.ok || !aRes.ok) {
-        throw new Error("Failed to load dashboard data");
+        const sErr = !sRes.ok ? await sRes.text() : null;
+        const aErr = !aRes.ok ? await aRes.text() : null;
+        console.error("ADMIN_API_ERROR:", {
+          statsStatus: sRes.status,
+          statsError: sErr,
+          attendeesStatus: aRes.status,
+          attendeesError: aErr,
+        });
+        throw new Error(
+          `Failed to load dashboard data (stats: ${sRes.status}, attendees: ${aRes.status})`
+        );
       }
 
       const [sData, aData] = await Promise.all([

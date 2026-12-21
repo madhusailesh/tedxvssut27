@@ -1,8 +1,11 @@
+// src/app/api/tickets/my-ticket/route.ts
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { connectDB } from "@/lib/mongodb";
 import { verifySessionToken, SESSION_COOKIE_NAME } from "@/lib/jwt";
 import Ticket from "@/models/Ticket";
+
+// export const dynamic = "force-dynamic"; // Cache disable karne ke liye
 
 export async function GET() {
   try {
@@ -16,6 +19,7 @@ export async function GET() {
 
     await connectDB();
 
+    // Sirf userId aur paymentStatus check karein (kitDistributed kuch bhi ho, ticket dikhega)
     const paidTicket = await Ticket.findOne({
       userId: session.userId,
       paymentStatus: "paid",
@@ -25,16 +29,7 @@ export async function GET() {
       return NextResponse.json({ hasPaidTicket: true, ticket: paidTicket });
     }
 
-    // Check if there is a recent pending/failed booking to show status
-    const latestBooking = await Ticket.findOne({ userId: session.userId })
-      .sort({ createdAt: -1 })
-      .lean();
-
-    return NextResponse.json({
-      hasPaidTicket: false,
-      ticket: null,
-      latestAttemptStatus: latestBooking?.paymentStatus || null,
-    });
+    return NextResponse.json({ hasPaidTicket: false, ticket: null });
   } catch (err) {
     console.error("MY_TICKET_ERROR:", err);
     return NextResponse.json({ error: "Failed to fetch ticket" }, { status: 500 });
