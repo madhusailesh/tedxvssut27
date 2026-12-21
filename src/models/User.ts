@@ -10,8 +10,9 @@ export interface IUser extends Document {
   role: "attendee" | "admin";
   createdAt: Date;
   updatedAt: Date;
-  resetOtpHash: { type: String, default: null },
-  resetOtpExpiry: { type: Date, default: null }, 
+  resetOtpHash?: string | null;
+  resetOtpExpiry?: Date | null;
+  
 }
 
 const UserSchema = new Schema<IUser>(
@@ -23,6 +24,8 @@ const UserSchema = new Schema<IUser>(
     college: { type: String, required: true, trim: true },
     branch: { type: String, trim: true, default: "" },
     role: { type: String, enum: ["attendee", "admin"], default: "attendee" },
+    resetOtpHash: { type: String, default: null },
+    resetOtpExpiry: { type: Date, default: null },
   },
   { timestamps: true }
 );

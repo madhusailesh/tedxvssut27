@@ -1,4 +1,3 @@
-
 import QRCode from "qrcode";
 import { EVENT_INFO, TICKET_TIERS, TicketTierKey } from "./constants";
 
@@ -51,13 +50,13 @@ async function sendViaBrevo({
     method: "POST",
     headers: {
       accept: "application/json",
-      "api-key": apiKey,
+      "api-key": apiKey.trim(),
       "content-type": "application/json",
     },
     body: JSON.stringify({
       sender: {
         name: senderName,
-        email: senderEmail,
+        email: senderEmail.trim(),
       },
       to: [
         {
@@ -73,9 +72,7 @@ async function sendViaBrevo({
 
   if (!res.ok) {
     const errorText = await res.text();
-
     console.error("BREVO_EMAIL_ERROR:", res.status, errorText);
-
     throw new Error(`Brevo failed (${res.status}): ${errorText}`);
   }
 }
@@ -144,8 +141,7 @@ function emailLayout(content: string): string {
                       color: #888888;
                       text-transform: uppercase;
                     ">
-                      Dialects
-of Discovery
+                      Dialects of Discovery
                     </div>
 
                   </td>
@@ -238,6 +234,7 @@ export async function sendTicketConfirmationEmail({
   });
 
   const qrBase64 = qrBuffer.toString("base64");
+  const qrFileName = `${ticketId}-QR.png`;
 
   const content = `
     <div style="
@@ -370,14 +367,27 @@ export async function sendTicketConfirmationEmail({
         YOUR DIGITAL PASS
       </p>
 
+      <img
+        src="cid:${safeTicketId}-QR.png"
+        alt="TEDxVSSUT QR Code"
+        width="200"
+        height="200"
+        style="
+          display: block;
+          margin: 0 auto 14px;
+          border: 1px solid #eeeeee;
+          border-radius: 8px;
+        "
+      />
+
       <p style="
         color: #555555;
         font-size: 12px;
         line-height: 1.6;
         margin: 0;
       ">
-        Your QR code is attached to this email as a PNG file.
-        Please keep it accessible on your phone.
+        Scan this QR code at the entry gate and kit counter.<br />
+        A downloadable PNG copy is also attached to this email.
       </p>
 
     </div>
@@ -427,7 +437,7 @@ export async function sendTicketConfirmationEmail({
     htmlContent: emailLayout(content),
     attachments: [
       {
-        name: `${ticketId}-QR.png`,
+        name: qrFileName,
         content: qrBase64,
       },
     ],

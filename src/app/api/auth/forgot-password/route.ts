@@ -5,7 +5,7 @@ import { z } from "zod";
 import { connectDB } from "@/lib/mongodb";
 import User from "@/models/User";
 import { sendPasswordResetOtpEmail } from "@/lib/mailer";
- 
+
 const schema = z.object({
   email: z.string().email("Valid email enter karein"),
 });
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
     await sendPasswordResetOtpEmail(user.email, user.name, otp);
 
     return NextResponse.json({
-      message: "OTP aapke email par bhej diya gaya hai (10 min valid).",
+      message: "OTP sent to your email (valid for 10 min)id).",
     });
   } catch (err) {
     console.error("FORGOT_PASSWORD_ERROR:", err);
