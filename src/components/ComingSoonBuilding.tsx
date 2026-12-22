@@ -121,7 +121,7 @@ export default function ComingSoonBuilding({
 
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 text-[11px] font-bold uppercase tracking-[0.22em] text-red-400 mb-5">
-          <Sparkles className="w-3.5 h-3.5" />
+           
           {badge}
         </div>
 
