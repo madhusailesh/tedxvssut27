@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 type Props = {
   headline?: string[];
-  meta?: string;
+  // meta?: string;
   venueImage?: string;    // first background, e.g. "/hero/venue.jpg"
   audienceImage?: string; // second background, e.g. "/hero/audience.jpg"
 };
@@ -20,6 +20,16 @@ function canvas(w: number, h: number) {
   const c = document.createElement("canvas");
   c.width = w; c.height = h;
   return c.getContext("2d", { willReadFrequently: true })!;
+}
+
+// Outline only: lift the pen where a coastline wraps from one edge of the map to the other.
+function outline(d: string) {
+  let last = 0;
+  return d.replace(/Z/g, "").replace(/([ML])([\d.-]+)/g, (_, cmd, x) => {
+    const jump = Math.abs(Number(x) - last) > 400;
+    last = Number(x);
+    return (jump ? "M" : cmd) + x;
+  });
 }
 
 // Cuts the logo into its separate letter pieces and gives each a home on land.
@@ -79,8 +89,8 @@ function buildGlyphs(worldPath: string, logo: HTMLImageElement): Glyph[] {
 }
 
 export default function GlyphHero({
-  headline = ["YOUR FIRST LINE OF", "DISCOVERY."],
-  meta = "BURLA · 14 NOVEMBER",
+  // headline = ["YOUR FIRST LINE OF", "DISCOVERY."],
+  // meta = "BURLA · 14 NOVEMBER", 
   venueImage,
   audienceImage,
 }: Props) {
@@ -164,7 +174,7 @@ export default function GlyphHero({
         logo.src = "/x-logo.png";
         await logo.decode();
         if (cancelled) return;
-        map = new Path2D(d);
+        map = new Path2D(outline(d));
         glyphs = buildGlyphs(d, logo);
         if (still) draw(9);
         else raf = requestAnimationFrame(tick);
@@ -179,27 +189,27 @@ export default function GlyphHero({
     opacity: 0,
     background: src
       ? `linear-gradient(#000a,#000a), url(${src}) center/cover`
-      : "radial-gradient(circle at 70% 30%, #333, #0c0c0c 70%)",
+      : "transparent",
     filter: "grayscale(1)",
   });
 
   return (
     <section
       ref={root}
-      style={{ position: "relative", width: "100%", height: "100svh", minHeight: 480, overflow: "hidden", background: "#0b0b0b" }}
+      style={{ position: "relative", width: "100%", height: "100svh", minHeight: 480, overflow: "hidden", background: "transparent" }}
     >
       <style>{`@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");`}</style>
       <div ref={venue} style={bg(venueImage)} aria-hidden />
       <div ref={audience} style={bg(audienceImage)} aria-hidden />
-      
+       
       <canvas ref={cv} aria-hidden style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
       <div ref={copy} style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", padding: "0 6vw", color: "#e8e3da" }}>
-        <h1 style={{ margin: 0, font: "400 clamp(40px, 8vw, 112px)/1.05 Anton, Impact, sans-serif", textShadow: "0 4px 24px #000c" }}>
+        {/* <h1 style={{ margin: 0, font: "400 clamp(40px, 8vw, 112px)/1.05 Anton, Impact, sans-serif", textShadow: "0 4px 24px #000c" }}>
           {headline.map((line) => <span key={line} style={{ display: "block" }}>{line}</span>)}
-        </h1>
-        <p style={{ position: "absolute", right: "4vw", bottom: 20, margin: 0, font: "700 12px Arial, sans-serif", letterSpacing: "0.2em", color: "#999" }}>
+        </h1> */}
+        {/* <p style={{ position: "absolute", right: "4vw", bottom: 20, margin: 0, font: "700 12px Arial, sans-serif", letterSpacing: "0.2em", color: "#999" }}>
           {meta}
-        </p>
+        </p> */}
       </div>
     </section>
   );
