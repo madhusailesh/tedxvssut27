@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Calendar, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Calendar, Mail, MapPin, Phone } from "lucide-react";
 import { EVENT_INFO } from "@/lib/constants";
 
 function InstagramIcon({ className }: { className?: string }) {
@@ -19,6 +19,29 @@ function InstagramIcon({ className }: { className?: string }) {
       <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
       <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function TedIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <text
+        x="32"
+        y="19"
+        textAnchor="middle"
+        fontFamily="Helvetica, Arial, sans-serif"
+        fontWeight="900"
+        fontSize="21"
+        letterSpacing="-1"
+      >
+        TED
+      </text>
     </svg>
   );
 }
@@ -73,23 +96,28 @@ export default function Footer() {
   const socialLinks = [
     {
       label: "Instagram",
-      href: "https://instagram.com",
+      href: "https://www.instagram.com/tedxvssut/",
       icon: InstagramIcon,
     },
     {
       label: "LinkedIn",
-      href: "https://linkedin.com",
+      href: "https://www.linkedin.com/company/tedxvssut/posts/",
       icon: LinkedinIcon,
     },
     {
       label: "YouTube",
-      href: "https://youtube.com",
+      href: "https://www.youtube.com/@tedxvssut3083",
       icon: YoutubeIcon,
     },
     {
       label: "Email",
       href: "mailto:tedxvssut@gmail.com",
       icon: Mail,
+    },
+    {
+      label: "TEDxVSSUT",
+      href: "https://www.ted.com/tedx/events/69936",
+      icon: TedIcon,
     },
   ];
 
@@ -99,7 +127,7 @@ export default function Footer() {
         {/* Top Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="lg:col-span-4 space-y-4">
             <Link
               href="/"
               className="inline-block text-2xl font-black tracking-tight text-white"
@@ -116,7 +144,7 @@ export default function Footer() {
             </p>
 
             {/* Social Icons */}
-            <div className="flex items-center gap-2.5 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
               {socialLinks.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -126,7 +154,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.label}
-                    className="w-9 h-9 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-red-600/60 hover:text-red-500 text-zinc-400 flex items-center justify-center transition"
+                    className="h-9 w-auto min-w-[2.25rem] px-2 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-red-600/60 hover:text-red-500 text-zinc-400 flex items-center justify-center transition"
                   >
                     <Icon className="w-4 h-4" />
                   </a>
@@ -136,7 +164,7 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="lg:col-span-2 space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-300">
               Explore
             </h3>
@@ -154,8 +182,31 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Contact Us */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-300">
+              Contact Us
+            </h3>
+            <div className="space-y-3 text-sm text-zinc-400">
+              <a
+                href="tel:+917008278591"
+                className="flex items-center gap-2.5 hover:text-white transition"
+              >
+                <Phone className="w-4 h-4 text-red-500 shrink-0" />
+                <span>+91 70082 78591</span>
+              </a>
+              <a
+                href="mailto:tedxvssut@gmail.com"
+                className="flex items-center gap-2.5 hover:text-white transition break-all"
+              >
+                <Mail className="w-4 h-4 text-red-500 shrink-0" />
+                <span>tedxvssut@gmail.com</span>
+              </a>
+            </div>
+          </div>
+
           {/* Event Details */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-3 space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-300">
               Event Details
             </h3>
