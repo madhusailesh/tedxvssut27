@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import DigitalPass from "@/components/attendee/DigitalPass";
 import { TicketTierKey } from "@/lib/constants";
-
+import Loader from "@/components/Loader"; 
 interface TicketData {
   ticketId: string;
   tier: TicketTierKey;
@@ -46,10 +46,7 @@ export default function AttendeeDashboardPage() {
   }, [router]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        Loading dashboard...
-      </div>
+    return (<Loader />
     );
   }
 
