@@ -189,11 +189,11 @@ export default function Footer() {
             </h3>
             <div className="space-y-3 text-sm text-zinc-400">
               <a
-                href="tel:+917008278591"
+                href="tel:+917894058498"
                 className="flex items-center gap-2.5 hover:text-white transition"
               >
                 <Phone className="w-4 h-4 text-red-500 shrink-0" />
-                <span>+91 70082 78591</span>
+                <span>+91 78940 58498</span>
               </a>
               <a
                 href="mailto:tedxvssut@gmail.com"
